@@ -1,0 +1,101 @@
+{
+  "project_name": "Desmos Scientific Calculator - Entry Portal & Workspace Strategy",
+  "archetype": "Desmos Math & Scientific Utility (Swiss Precision + Desmos Green Identity)",
+  "context": "Utility App Entry Screen & about:blank Launch Environment",
+  "typography": {
+    "primary_font": "Open Sans, system-ui, -apple-system, sans-serif",
+    "math_font": "Georgia, 'Times New Roman', serif",
+    "mono_font": "JetBrains Mono, Menlo, monospace",
+    "hierarchy": {
+      "h1_hero": "text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#273c30]",
+      "h2_section": "text-xl sm:text-2xl font-semibold tracking-tight text-[#273c30]",
+      "h3_card": "text-lg font-medium text-[#181c1f]",
+      "body": "text-sm sm:text-base leading-relaxed text-[#52634c]",
+      "caption_label": "text-xs font-semibold uppercase tracking-wider text-[#107b3f]"
+    }
+  },
+  "colors": {
+    "brand_green": "#107b3f",
+    "brand_green_dark": "#096432",
+    "brand_green_light": "#edf6f0",
+    "desmos_blue": "#2d70d8",
+    "desmos_ink": "#333333",
+    "desmos_muted": "#7b807e",
+    "desmos_line": "#dcdedc",
+    "desmos_surface": "#f7f8f7",
+    "graph_grid_lines": "rgba(16, 123, 63, 0.08)",
+    "error_banner": {
+      "bg": "#fff8f1",
+      "border": "#edd8cb",
+      "text": "#9b6036"
+    }
+  },
+  "layout_and_spacing": {
+    "entry_page": {
+      "wrapper": "min-h-screen bg-[#f7f8f7] flex flex-col font-sans relative overflow-hidden",
+      "hero_section": "flex-1 flex flex-col items-center justify-center p-4 sm:p-8 lg:p-12 max-w-5xl mx-auto w-full text-center relative z-10",
+      "graph_card": "w-full max-w-2xl bg-white border border-[#c5c5c5] rounded-lg shadow-sm p-6 sm:p-8 mb-8 relative overflow-hidden text-left"
+    }
+  },
+  "key_components": {
+    "entry_screen": {
+      "title": "Desmos Scientific Calculator Portal",
+      "primary_action_button": {
+        "text": "Open Calculator",
+        "description": "Launches the full interactive Desmos Scientific Calculator, Games, Web, and Notes inside a clean blank window.",
+        "testid": "open-calculator-button"
+      },
+      "secondary_actions": []
+    },
+    "popup_blocked_notice": {
+      "container_testid": "about-blank-launch-error",
+      "dismiss_testid": "about-blank-error-dismiss",
+      "retry_testid": "about-blank-retry-button",
+      "message": "The calculator window was blocked by your browser. Please allow pop-ups for this site and click Retry."
+    },
+    "launched_window_behavior": {
+      "title_tag": "Scientific Calculator",
+      "calculator_window_dataset": "data-calculator-window='true'",
+      "no_repeated_entry": "When loaded inside about:blank (detected via insideBlankWindow()), render the full application directly without presenting the launch entry screen."
+    }
+  },
+  "navigation_and_unload_rules": {
+    "internal_navigation": "Internal React Router route transitions (Calculator -> Library -> Web -> Notes) MUST NOT trigger native beforeunload popups or 'Are you sure you want to leave' dialogs.",
+    "outer_window_close": "Only actual window/tab close or browser refresh triggers the native unload confirmation managed by LeaveConfirmation component."
+  },
+  "required_data_testids": [
+    "site-header",
+    "desmos-logo-link",
+    "desmos-logo-image",
+    "scientific-calculator-link",
+    "kentucky-version-link",
+    "return-calculator-link",
+    "open-calculator-button",
+    "about-blank-app-frame",
+    "about-blank-launch-error",
+    "about-blank-error-dismiss",
+    "about-blank-retry-button",
+    "companion-nav",
+    "nav-calculator",
+    "nav-library",
+    "nav-web",
+    "nav-notes"
+  ],
+  "instructions_to_main_agent": [
+    "Ensure '/' root path renders a dedicated Desmos-styled entry page with a high-visibility 'Open Calculator' button.",
+    "When 'Open Calculator' is clicked, invoke openBlankWindow('/') to launch the full application in an about:blank popup.",
+    "Verify that insideBlankWindow() returns true when running inside the spawned about:blank iframe so the spawned workspace directly displays the Calculator UI without repeating the launch screen.",
+    "Ensure popup-blocking error banner renders cleanly with retry and dismiss options if window.open fails.",
+    "Ensure LeaveConfirmation hook binds strictly to 'beforeunload' for window reloads/closes, and does NOT interrupt or block internal React Router location changes.",
+    "Maintain exact Desmos branding colors (#107b3f header, math grid, Georgia typography for formulas).",
+    "Keep all data-testid attributes intact for automated test verification."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Do not use dark colors as gradients.",
+    "Use glass-morphism effects with backdrop filters where appropriate.",
+    "MUST NOT apply universal transition: all.",
+    "MUST NOT center align the app container globally.",
+    "All interactive elements MUST include a kebab-case data-testid attribute.",
+    "Use sonner for toast notifications."
+  ]
+}
